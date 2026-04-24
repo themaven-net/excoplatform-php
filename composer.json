@@ -1,0 +1,30 @@
+{
+    "name": "exco/excoclient",
+    "type": "library",
+    "description": "Ex.co Player PHP client",
+    "version": "v1.0.0",
+    "keywords": [
+      "ex.co",
+      "video streaming",
+      "api"
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "homepage": "https://developer.ex.co",
+    "license": "MIT",
+    "authors": [
+      {
+        "name": "Ex.co Platform contributors"
+      }
+    ],
+    "require": {
+      "php": ">=5.6.0",
+      "ext-curl": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Exco\\": "src/",
+            "Exco\\v1\\": "src/"
+        }
+    }
+}
