@@ -9,8 +9,9 @@ class ExcoClient {
     /**
      * JSON flags for signed data and request bodies. Ex.co checks the signature against
      * JSON that keeps non-ASCII characters as UTF-8, so they must not be escaped as \uXXXX.
+     * That includes U+2028 and U+2029, which JSON_UNESCAPED_UNICODE alone still escapes.
      */
-    const JSON_FLAGS = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
+    const JSON_FLAGS = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_LINE_TERMINATORS;
 
     /** @var string API client version */
     private $_version = '1.0.0';
