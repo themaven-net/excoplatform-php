@@ -6,6 +6,12 @@ use Exception;
 
 class ExcoClient {
 
+    /**
+     * JSON flags for signed data and request bodies. Ex.co checks the signature against
+     * JSON that keeps non-ASCII characters as UTF-8, so they must not be escaped as \uXXXX.
+     */
+    const JSON_FLAGS = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
+
     /** @var string API client version */
     private $_version = '1.0.0';
 
@@ -162,12 +168,12 @@ class ExcoClient {
             // make sure all values in $sig_data are strings
             foreach ($sig_data as $key => $value) {
                 if (!is_string($value)) {
-                    $sig_data[$key] = json_encode($value, JSON_UNESCAPED_SLASHES);
+                    $sig_data[$key] = json_encode($value, self::JSON_FLAGS);
                 }
             }
         }
 
-        $sig_json = json_encode($sig_data, JSON_UNESCAPED_SLASHES);
+        $sig_json = json_encode($sig_data, self::JSON_FLAGS);
         $sig = $this->_generate_signature($sig_json);
 
         $headers[] = "Host: " . $this->_host;
@@ -178,7 +184,7 @@ class ExcoClient {
 
         $encoded_body = null;
         if ($body !== null) {
-            $encoded_body = json_encode($body, JSON_UNESCAPED_SLASHES);
+            $encoded_body = json_encode($body, self::JSON_FLAGS);
         }
         if ($query_params !== null) {
             $path .= "?" . http_build_query($query_params);
